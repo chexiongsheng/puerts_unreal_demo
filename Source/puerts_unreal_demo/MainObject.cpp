@@ -34,7 +34,7 @@ UMainObject::UMainObject()
         Data[i] = 2 * (i + 1);
     }
 
-    UE_LOG(LogTemp, Warning, TEXT("Data(%p, %d)"), ArrayBuffer.Data, ArrayBuffer.Length);
+    UE_LOG(LogTemp, Warning, TEXT("Data(%p, %zu)"), ArrayBuffer.Data, ArrayBuffer.Length);
 }
 
 int32 UMainObject::Add(int32 a, int32 b) const
@@ -112,7 +112,7 @@ void UMainObject::DefaultTest(FString Str, int I, FVector Vec)
 
 FArrayBuffer UMainObject::ArrayBufferTest(const FArrayBuffer& Ab) const
 {
-    UE_LOG(LogTemp, Warning, TEXT("Ab(%p, %d)"), Ab.Data, Ab.Length);
+    UE_LOG(LogTemp, Warning, TEXT("Ab(%p, %zu)"), Ab.Data, Ab.Length);
     if (Ab.Length > 0)
     {
         return FArrayBuffer{ static_cast<char*>(Ab.Data) + 1, Ab.Length - 1};
