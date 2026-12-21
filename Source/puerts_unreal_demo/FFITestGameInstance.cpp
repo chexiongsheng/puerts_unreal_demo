@@ -3,7 +3,7 @@
 
 #include "FFITestGameInstance.h"
 
-#include "FFIBinding.h"
+//#include "FFIBinding.h"
 
 static int Add(int a, int b)
 {
@@ -37,16 +37,16 @@ FuncType GetFunc()
 void UFFITestGameInstance::OnStart()
 {
 	Super::OnStart();
-	static FuncPtr Funcs[] = {(FuncPtr)Add, (FuncPtr)qsort, (FuncPtr)printf, (FuncPtr)PrintTestDataByPtr, (FuncPtr)PrintTestDataByValue, (FuncPtr)GetFunc};
-	SetFunctionArray(Funcs,  sizeof (Funcs) / sizeof (Funcs[0]));
-	JsEnv = MakeShared<puerts::FJsEnv>();
-	TArray<TPair<FString, UObject*>> Arguments;
-	Arguments.Add(TPair<FString, UObject*>(TEXT("GameInstance"), this));
-	JsEnv->Start("FFITest", Arguments);
+	//static FuncPtr Funcs[] = {(FuncPtr)Add, (FuncPtr)qsort, (FuncPtr)printf, (FuncPtr)PrintTestDataByPtr, (FuncPtr)PrintTestDataByValue, (FuncPtr)GetFunc};
+	//SetFunctionArray(Funcs,  sizeof (Funcs) / sizeof (Funcs[0]));
+	//JsEnv = MakeShared<puerts::FJsEnv>();
+	//TArray<TPair<FString, UObject*>> Arguments;
+	//Arguments.Add(TPair<FString, UObject*>(TEXT("GameInstance"), this));
+	//JsEnv->Start("FFITest", Arguments);
 }
 
 void UFFITestGameInstance::Shutdown()
 {
 	Super::Shutdown();
-	JsEnv.Reset();
+	//JsEnv.Reset();
 }
