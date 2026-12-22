@@ -2,7 +2,7 @@
 
 #pragma once
 
-#include "JsEnv.h"
+#include "ScriptEnv.h"
 
 #include "CoreMinimal.h"
 #include "Engine/GameInstance.h"
@@ -25,5 +25,5 @@ public:
     virtual void Shutdown() override;
 	
 private:
-    TSharedPtr<puerts::FJsEnv> GameScript;
+    TSharedPtr<puerts::FScriptEnv> GameScript;
 };

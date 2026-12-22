@@ -4,11 +4,14 @@
 #include "JSClassRegister.h"
 #include "CoreMinimal.h"
 
+#if !PLATFORM_WASM
 #include "DataTransfer.h"
+#endif
 #include "TGUnitTestCallee.h"
 #include "Binding.hpp"
 #include "UEDataBinding.hpp"
 
+#if !PLATFORM_WASM
 static void NoArgNoRet(const v8::FunctionCallbackInfo<v8::Value>& Info)
 {
     v8::Isolate* Isolate = Info.GetIsolate();
@@ -90,7 +93,7 @@ static void VPSet(const v8::FunctionCallbackInfo<v8::Value>& Info)
 
     Self->VP = *Value;
 }
-
+#endif
 
 UsingUClass(UTGUnitTestCallee);
 UsingUStruct(FVector);

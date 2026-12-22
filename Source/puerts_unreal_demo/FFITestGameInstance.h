@@ -2,7 +2,7 @@
 
 #pragma once
 
-#include "JsEnv.h"
+#include "ScriptEnv.h"
 
 #include "CoreMinimal.h"
 #include "Engine/GameInstance.h"
@@ -21,5 +21,5 @@ class PUERTS_UNREAL_DEMO_API UFFITestGameInstance : public UGameInstance
 	virtual void Shutdown() override;
 	
 private:
-	TSharedPtr<puerts::FJsEnv> JsEnv;
+	TSharedPtr<puerts::FScriptEnv> JsEnv;
 };
